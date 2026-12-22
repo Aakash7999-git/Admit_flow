@@ -1,0 +1,35 @@
+# Environment & secrets (never commit real credentials)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Backend (Java / Maven / Spring Boot)
+backend/target/
+*.class
+*.jar
+*.war
+
+# Frontend (Node / Vite / React)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Logs
+logs/
+*.log
+
+# IDEs & editors
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
