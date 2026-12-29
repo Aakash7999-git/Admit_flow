@@ -28,4 +28,11 @@ class AdmitFlowApplicationTests {
         assertThat(actuatorHealth.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(actuatorHealth.getBody()).contains("\"status\":\"UP\"");
     }
+
+    @Test
+    void protectedEndpointRejectsUnauthenticatedRequests() {
+        ResponseEntity<String> response = restTemplate.getForEntity("/api/courses", String.class);
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
+        assertThat(response.getBody()).contains("\"success\":false");
+    }
 }
